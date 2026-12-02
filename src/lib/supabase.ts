@@ -4,8 +4,10 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 /** null when the app runs in local demo mode (no Supabase keys configured). */
+/** Personal phone-only mode wins over any Supabase settings (e.g. ones still set in Vercel). */
+const localMode = import.meta.env.VITE_LOCAL_MODE === '1';
 export const supabase: SupabaseClient | null =
-  url && key && !url.includes('YOUR-PROJECT') ? createClient(url, key) : null;
+  !localMode && url && key && !url.includes('YOUR-PROJECT') ? createClient(url, key) : null;
 
 /**
  * Personal local mode (VITE_LOCAL_MODE=1, no Supabase): one person, data only on this device,

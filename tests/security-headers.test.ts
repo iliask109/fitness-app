@@ -11,7 +11,8 @@ describe('security headers', () => {
     for (const s of scripts) expect(csp).toContain(`'sha256-${createHash('sha256').update(s).digest('base64')}'`);
   });
   it('allow the Supabase project and nothing else to be called', () => {
-    const url = readFileSync('.env.production', 'utf8').match(/VITE_SUPABASE_URL=(\S+)/)![1];
+    // In phone-only mode there is no Supabase address in the build; the CSP still allows the project for going back.
+    const url = readFileSync('.env.production', 'utf8').match(/VITE_SUPABASE_URL=(\S+)/)?.[1] ?? 'https://psjizccptbnbgsovnzys.supabase.co';
     expect(csp).toContain(`connect-src 'self' ${url} ${url.replace('https://', 'wss://')}`);
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);

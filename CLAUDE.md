@@ -8,7 +8,7 @@
 - New Supabase tables need explicit grants to `authenticated` and `service_role` (this project does not grant them by default).
 
 ## What it is
-Hebrew RTL fitness PWA. Live: https://fitness-app-khaki-iota.vercel.app (Vercel, auto-deploys `main`). Database/auth: Supabase project `psjizccptbnbgsovnzys`. See README.md for features and setup.
+Hebrew RTL fitness PWA. Production runs in personal phone-only mode (`VITE_LOCAL_MODE=1` in `.env.production`, `isLocal` in `lib/supabase.ts`): one user, no sign-in or admin, data in the device's localStorage, backup/restore to a file (`lib/backup.ts`). Supabase/Vercel functions are no longer used in production; the cloud code paths stay for going back. Live: https://fitness-app-khaki-iota.vercel.app (Vercel, auto-deploys `main`). Database/auth: Supabase project `psjizccptbnbgsovnzys`. See README.md for features and setup.
 
 ## Commands
 - `npm run dev` (no `.env.local` = demo mode: data in localStorage, any email logs in, first user is admin)
