@@ -2,7 +2,8 @@ import { FormEvent, useEffect, useState } from 'react';
 import { getLang, isEn, Lang, setLang, tr } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { useProfile } from '../lib/useProfile';
-import { isDemo } from '../lib/supabase';
+import { isDemo, isLocal, supabase } from '../lib/supabase';
+import BackupCard from '../components/BackupCard';
 import { navigate } from '../lib/router';
 import { ageFromBirthDate, todayISO } from '../lib/utils';
 import { ThemePicker } from '../components/ThemeControls';
@@ -89,7 +90,7 @@ export default function Settings() {
       <h2>{tr('הגדרות', 'Settings')}</h2>
       <div className="card stack">
       <button type="button" className="collapse-head" aria-expanded={openDetails} onClick={() => setOpenDetails(!openDetails)}>
-        <h3>👤 {tr('פרטים אישיים', 'Personal details')}{isDemo ? '' : tr(' וסיסמה', ' and password')}</h3>
+        <h3>👤 {tr('פרטים אישיים', 'Personal details')}{!supabase ? '' : tr(' וסיסמה', ' and password')}</h3>
         <span className="collapse-arrow" aria-hidden>{openDetails ? '▴' : '▾'}</span>
       </button>
       {openDetails && <>
@@ -113,7 +114,7 @@ export default function Settings() {
         </div>
         <button className="btn primary">{saved ? tr('✓ נשמר', '✓ Saved') : tr('שמירת פרטים', 'Save details')}</button>
       </form>
-      {!isDemo && <><hr className="divider" /><SetPassword embedded /></>}
+      {supabase && <><hr className="divider" /><SetPassword embedded /></>}
       </>}
       </div>
       <div className="card stack">
@@ -121,14 +122,16 @@ export default function Settings() {
         <a className="btn" href="#/profile-setup">{tr('🏋️ עריכת פרופיל אימון (גובה, מטרה, משקל יעד, ציוד…)', '🏋️ Edit training profile (height, goal, target weight, equipment…)')}</a>
         <p className="muted small">{tr('יעדי הקלוריות, החלבון, הפחמימות והשומן מחושבים אוטומטית לפי המשקל שלך ומתעדכנים כל חודש. אפשר לראות אותם בדף ההתקדמות.', 'Your calorie, protein, carb and fat goals are calculated automatically from your weight and updated every month. You can see them on the Progress page.')}</p>
       </div>
-      <div className="card stack tight" id="contact-admin">
+      <BackupCard />
+      {!isLocal && <div className="card stack tight" id="contact-admin">
         <button type="button" className="collapse-head" aria-expanded={openChat} onClick={() => setOpenChat(!openChat)}>
           <h3>✉️ {tr('פנייה למנהל', 'Contact the admin')} {unreadFromAdmin > 0 && <span className="unread-dot">{unreadFromAdmin}</span>}</h3>
           <span className="collapse-arrow" aria-hidden>{openChat ? '▴' : '▾'}</span>
         </button>
         {openChat && user && <MessageThread uid={user.id} as="user" />}
-      </div>
-      <NotificationSettings />
+      </div>}
+      {/* Reminders are sent by the server, which needs Supabase. */}
+      {!isLocal && <NotificationSettings />}
       <ThemePicker />
       <a className="btn" href="#/accessibility">♿ {tr('הצהרת נגישות', 'Accessibility statement')}</a>
       <div className="card stack tight">
@@ -141,14 +144,14 @@ export default function Settings() {
         </div>
         {langError && <p className="notice" role="alert" style={{ margin: 0 }}>{langError}</p>}
       </div>
-      <div className="card stack tight">
+      {!isLocal && <div className="card stack tight">
         <div className="muted small">{tr('מחובר בתור', 'Signed in as')}</div>
         <div dir="ltr" style={{ textAlign: isEn() ? 'left' : 'right' }}>{user?.email}</div>
         {adminCheckError && <div className="notice" dir="ltr">admin check: {adminCheckError}</div>}
         {isDemo && <p className="notice">{tr('מצב הדגמה: הנתונים נשמרים רק בדפדפן הזה. כדי לשמור בענן, הגדר Supabase לפי ה-README.', 'Demo mode: data is saved only in this browser. To save in the cloud, set up Supabase as described in the README.')}</p>}
         <button className="btn danger" onClick={async () => { await signOut(); navigate('/'); }}>{tr('התנתקות', 'Sign out')}</button>
-      </div>
-      <div className="card stack tight">
+      </div>}
+      {!isLocal && <div className="card stack tight">
         <h3>{tr('🗑️ מחיקת החשבון', '🗑️ Delete account')}</h3>
         <p className="muted small" style={{ margin: 0 }}>{tr('מוחקת את החשבון ואת כל הנתונים שלו לצמיתות.', 'Permanently deletes the account and all its data.')}</p>
         {deleteError && <p className="notice" role="alert">{deleteError}</p>}
@@ -160,7 +163,7 @@ export default function Settings() {
         ) : (
           <button className="btn danger" onClick={() => setAskDelete(true)}>{tr('מחיקת החשבון', 'Delete account')}</button>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

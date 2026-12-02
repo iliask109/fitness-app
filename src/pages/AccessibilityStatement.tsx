@@ -1,6 +1,7 @@
 import { ACCESSIBILITY_CONTACT as C, STATEMENT_UPDATED } from '../lib/accessibilityContact';
 import { formatDate } from '../lib/utils';
 import { isEn, tr } from '../lib/i18n';
+import { isLocal } from '../lib/supabase';
 
 /** Accessibility statement (Equal Rights for Persons with Disabilities regulations, 2013 / IS 5568). */
 export default function AccessibilityStatement({ signedIn = true }: { signedIn?: boolean }) {
@@ -62,7 +63,7 @@ export default function AccessibilityStatement({ signedIn = true }: { signedIn?:
             {C.phone && <li>{tr('טלפון:', 'Phone:')} <a href={`tel:${C.phone.replace(/[^\d+]/g, '')}`} dir="ltr">{C.phone}</a></li>}
           </ul>
         ) : <p>{tr('פרטי רכז/ת הנגישות יפורסמו כאן בקרוב.', 'The accessibility coordinator\'s details will be published here soon.')}</p>}
-        {signedIn && <p>{tr('אפשר גם לכתוב לנו ישירות מהאפליקציה: הגדרות ← "פנייה למנהל".', 'You can also write to us from the app: Settings → "Contact the admin".')} <a href="#/settings?chat=1">{tr('לפנייה', 'Write to us')}</a></p>}
+        {signedIn && !isLocal && <p>{tr('אפשר גם לכתוב לנו ישירות מהאפליקציה: הגדרות ← "פנייה למנהל".', 'You can also write to us from the app: Settings → "Contact the admin".')} <a href="#/settings?chat=1">{tr('לפנייה', 'Write to us')}</a></p>}
         <p className="muted small">{tr('נשמח לקבל תיאור של הבעיה, באיזה מסך היא הופיעה, ובאיזה מכשיר ודפדפן. נשתדל לענות תוך 5 ימי עבודה.', 'Please describe the problem, the screen where it happened, and your device and browser. We aim to reply within 5 working days.')}</p>
       </section>
 

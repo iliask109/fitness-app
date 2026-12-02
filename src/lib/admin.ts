@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { isLocal, supabase } from './supabase';
 import { tr } from './i18n';
 
 export interface AdminUser {
@@ -49,6 +49,7 @@ export function fullName(u: Pick<AdminUser, 'first_name' | 'last_name' | 'displa
 /* ---------- API ---------- */
 /** Whether the signed-in user is an admin; `error` explains a failed check (shown in Settings). */
 export async function checkIsAdmin(uid: string): Promise<{ admin: boolean; error?: string }> {
+  if (isLocal) return { admin: false };
   if (!supabase) return { admin: !!demoUsers().find((u) => u.id === uid)?.is_admin };
   const { data, error } = await supabase.rpc('is_admin');
   if (error) return { admin: false, error: error.message };

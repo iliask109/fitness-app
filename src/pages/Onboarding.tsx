@@ -6,6 +6,7 @@ import { saveToTable } from '../lib/tableStore';
 import type { BodyWeight, Profile } from '../lib/types';
 import { todayISO } from '../lib/utils';
 import { calcNutritionGoals, latestWeight } from '../lib/nutrition';
+import BackupCard from '../components/BackupCard';
 import {
   EQUIPMENT_BY_LOCATION, EXPERIENCE, FULL_GYM, GOAL_PERIODS, GOALS, LOCATIONS, NO_EQUIPMENT,
 } from '../lib/fitnessProfile';
@@ -124,6 +125,8 @@ export default function Onboarding({ profile, save, onDone, editing }: Props) {
         <h2>{editing ? tr('פרופיל אימון', 'Training profile') : tr(`נעים להכיר${profile.first_name ? `, ${profile.first_name}` : ''}! 👋`, `Nice to meet you${profile.first_name ? `, ${profile.first_name}` : ''}! 👋`)}</h2>
         {!editing && <p className="muted">{tr('עוד כמה פרטים קצרים, ואפשר להתחיל להתאמן.', 'Just a few more details and you can start training.')}</p>}
       </div>
+
+      {!editing && <BackupCard restoreOnly />}
 
       <section className="card stack tight">
         <h3>{tr('📏 גובה ומשקל', '📏 Height and weight')}</h3>

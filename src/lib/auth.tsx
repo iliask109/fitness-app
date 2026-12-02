@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
-import { supabase } from './supabase';
+import { isLocal, supabase } from './supabase';
 import { checkIsAdmin, isDemoBanned, recordDemoLogin } from './admin';
 import { saveRow } from './db';
 import { disablePushOnDevice } from './push';
@@ -37,6 +37,8 @@ interface AuthCtx {
 
 const Ctx = createContext<AuthCtx | null>(null);
 const DEMO_KEY = 'fittrack:demo-user';
+/** The only user in personal local mode. */
+const LOCAL_USER = { id: 'local-user', email: '' };
 const DEMO_RESET_KEY = 'fitlogix:demo-reset';
 /** Survives a refresh, so a recovery sign-in cannot skip choosing a new password by reloading. */
 const MUST_SET_KEY = 'fitlogix:must-set-password';
@@ -85,6 +87,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user?.id]);
 
   useEffect(() => {
+    if (isLocal) {
+      // One person on this device: always signed in, nothing to type.
+      setUser(LOCAL_USER);
+      setLoading(false);
+      try { navigator.storage?.persist?.(); } catch { /* ask the browser not to clear the data; optional */ }
+      return;
+    }
     if (!supabase) {
       try {
         const saved = localStorage.getItem(DEMO_KEY);

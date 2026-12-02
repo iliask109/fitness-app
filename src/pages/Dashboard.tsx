@@ -9,6 +9,7 @@ import { formatDate, workoutVolume } from '../lib/utils';
 import WeekView from '../components/WeekView';
 import WeightDialog from '../components/WeightDialog';
 import NotificationPrompt from '../components/NotificationPrompt';
+import { isLocal } from '../lib/supabase';
 import ResumeWorkoutCard from '../components/ResumeWorkoutCard';
 
 /** Current time, refreshed every few seconds so the clock and greeting stay up to date. */
@@ -53,7 +54,7 @@ export default function Dashboard() {
 
       <ResumeWorkoutCard now={now} />
 
-      <NotificationPrompt />
+      {!isLocal && <NotificationPrompt />}
 
       {!programs.loading && !workouts.loading && <TodayCard program={active} workouts={workouts.rows} />}
 
