@@ -6,7 +6,6 @@ import { ageFromBirthDate, todayISO } from '../lib/utils';
 import { authErrorHe } from '../lib/authErrors';
 import ForgotPassword from '../components/ForgotPassword';
 import A11yMenu from '../components/A11yMenu';
-import { SIGNUPS_OPEN } from '../lib/siteConfig';
 import { GENDERS, Gender } from '../lib/gender';
 
 const emptySignup = { first_name: '', last_name: '', age: '', birth_date: '', gender: '' as Gender | '' };
@@ -81,12 +80,10 @@ export default function Login() {
           <ForgotPassword initialEmail={email} onBack={() => switchMode('in')} />
         ) : (
           <>
-            {SIGNUPS_OPEN ? (
-              <div className="segmented">
-                <button className={mode === 'in' ? 'on' : ''} onClick={() => switchMode('in')}>{tr('התחברות', 'Sign in')}</button>
-                <button className={mode === 'up' ? 'on' : ''} onClick={() => switchMode('up')}>{tr('הרשמה', 'Sign up')}</button>
-              </div>
-            ) : <p className="muted small" style={{ margin: 0 }}>{tr('אתר פרטי: הכניסה לבעלים בלבד.', 'Private site: sign-in for the owner only.')}</p>}
+            <div className="segmented">
+              <button className={mode === 'in' ? 'on' : ''} onClick={() => switchMode('in')}>{tr('התחברות', 'Sign in')}</button>
+              <button className={mode === 'up' ? 'on' : ''} onClick={() => switchMode('up')}>{tr('הרשמה', 'Sign up')}</button>
+            </div>
             <form onSubmit={submit} className="stack" noValidate={mode === 'up'}>
               {mode === 'up' && (
                 <>
