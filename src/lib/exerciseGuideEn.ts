@@ -92,6 +92,61 @@ export const EXERCISE_GUIDE_EN: Record<string, ExerciseGuide> = {
     avoid: ['Going too deep if your shoulder hurts.', 'Swinging to get up.'],
   },
 
+  'לחיצת חזה במכונה': {
+    muscles: 'Chest, front shoulders, triceps',
+    steps: [
+      'Set the seat so the handles are level with the middle of your chest.',
+      'Sit with your back against the pad and grip the handles, elbows slightly below shoulder height.',
+      'Push the handles forward until your arms are straight, without locking the elbows.',
+      'Return slowly until you feel a light stretch in your chest.',
+    ],
+    tips: ['The machine guides the movement, so it is great for beginners and for heavy sets without a spotter.', 'Keep your shoulder blades against the pad throughout the set.'],
+    avoid: ['Lifting your back off the pad to push.', 'Letting the weight drop back without control.'],
+  },
+  'לחיצת חזה בשיפוע במכונה': {
+    muscles: 'Upper chest, front shoulders, triceps',
+    steps: [
+      'Set the seat so the handles are level with your upper chest.',
+      'Sit with your back against the pad and grip the handles.',
+      'Push the handles up and forward until your arms are straight.',
+      'Return slowly to the start.',
+    ],
+    tips: ['A seat set too low shifts the work to the shoulders: the handles should start near your upper chest.'],
+    avoid: ['Arching your lower back.', 'Pushing with momentum.'],
+  },
+  'לחיצת חזה בסמית׳': {
+    muscles: 'Chest, front shoulders, triceps',
+    steps: [
+      'Put a flat bench inside the Smith machine so the bar comes down at nipple height.',
+      'Lie down, grip the bar slightly wider than your shoulders and unhook it with a small turn of your wrists.',
+      'Lower the bar under control until it lightly touches your chest.',
+      'Press up until your arms are straight, and at the end of the set hook the bar back.',
+    ],
+    tips: ['The bar moves on a fixed path, so you can go relatively heavy without a spotter.', 'Set the safety stops just below chest height.'],
+    avoid: ['A bench in the wrong spot, so the bar comes down to your neck or belly.', 'Bouncing the bar off your chest.'],
+  },
+  'קרוסאובר בכבלים': {
+    muscles: 'Chest, front shoulders',
+    steps: [
+      'Set both cables high and hold a handle in each hand.',
+      'Step forward into a split stance, lean slightly forward, elbows slightly bent.',
+      'Bring your hands down and in with a hugging motion until they meet in front of your lower belly.',
+      'Return slowly until you feel a stretch in your chest.',
+    ],
+    tips: ['High cables = lower chest, cables at shoulder height = middle chest.', 'Hold for a second when your hands meet.'],
+    avoid: ['Bending and straightening your elbows, turning it into a press.', 'A weight so heavy it pulls you backwards.'],
+  },
+  'קרוסאובר מלמטה': {
+    muscles: 'Upper chest, front shoulders',
+    steps: [
+      'Set both cables at the lowest point and hold a handle in each hand.',
+      'Stand in the middle, hands down and slightly behind your body, elbows slightly bent.',
+      'Raise your hands up and in until they meet at chin height.',
+      'Lower slowly.',
+    ],
+    tips: ['A great exercise for the upper chest. Light weight, slow movement.'],
+    avoid: ['Shrugging your shoulders up to your ears.', 'Using momentum from your back.'],
+  },
   // ---------- Back ----------
   'מתח': {
     muscles: 'Lats, biceps, forearms',
@@ -603,6 +658,11 @@ export const EXERCISE_EQUIPMENT_EN: Record<string, string> = {
   'שכיבות סמיכה צרות': 'No equipment',
   'שכיבות סמיכה בשיפוע': 'A bench or a stable surface',
   'מקבילים': 'Parallel bars',
+  'לחיצת חזה במכונה': 'Chest press machine',
+  'לחיצת חזה בשיפוע במכונה': 'Incline press machine',
+  'לחיצת חזה בסמית׳': 'Smith machine and a bench',
+  'קרוסאובר בכבלים': 'Double cable machine (crossover)',
+  'קרוסאובר מלמטה': 'Double cable machine (crossover)',
   'מתח': 'Pull-up bar',
   'מתח אוסטרלי': 'A low bar, TRX or a sturdy table',
   'פולי עליון': 'Lat pulldown machine',
