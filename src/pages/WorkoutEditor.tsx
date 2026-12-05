@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import NumberInput from '../components/NumberInput';
 import { tr, tx } from '../lib/i18n';
 import { useTable } from '../lib/useTable';
 import { navigate } from '../lib/router';
@@ -219,10 +220,10 @@ export default function WorkoutEditor({ id, query }: { id: string; query: URLSea
             {ex.sets.map((x, si) => (
               <div key={si} className={'set-grid' + (x.done ? ' done' : '')}>
                 <span className="set-num">{si + 1}</span>
-                <input type="number" inputMode="decimal" step="0.5" min="0" value={x.weight}
-                  onChange={(e) => update((d) => { d.exercises[ei].sets[si].weight = Number(e.target.value); })} />
-                <input type="number" inputMode="numeric" min="0" value={x.reps}
-                  onChange={(e) => update((d) => { d.exercises[ei].sets[si].reps = Number(e.target.value); })} />
+                <NumberInput inputMode="decimal" step="0.5" value={x.weight} aria-label={tr(`ק״ג, סט ${si + 1}`, `kg, set ${si + 1}`)}
+                  onChange={(n) => update((d) => { d.exercises[ei].sets[si].weight = n; })} />
+                <NumberInput inputMode="numeric" value={x.reps} aria-label={tr(`חזרות, סט ${si + 1}`, `reps, set ${si + 1}`)}
+                  onChange={(n) => update((d) => { d.exercises[ei].sets[si].reps = n; })} />
                 <button className={'check' + (x.done ? ' on' : '')} onClick={() => toggleDone(ei, si)} aria-label={tr('סט הושלם', 'Set done')}>✓</button>
               </div>
             ))}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import NumberInput from '../components/NumberInput';
 import { useTemplates } from '../lib/templateStore';
 import { ProgramTemplate, TEMPLATE_CATEGORIES } from '../lib/templates';
 import { navigate } from '../lib/router';
@@ -113,8 +114,8 @@ export default function AdminTemplateEditor({ id }: { id: string }) {
           {day.exercises.map((ex, ei) => (
             <div key={ei} className="prog-grid">
               <span>{ex.name}</span>
-              <input type="number" min="1" value={ex.sets} aria-label="סטים" onChange={(e) => update((d) => { d.days[di].exercises[ei].sets = Number(e.target.value); })} />
-              <input type="number" min="1" value={ex.reps} aria-label="חזרות" onChange={(e) => update((d) => { d.days[di].exercises[ei].reps = Number(e.target.value); })} />
+              <NumberInput inputMode="numeric" min={1} value={ex.sets} aria-label="סטים" onChange={(n) => update((d) => { d.days[di].exercises[ei].sets = n; })} />
+              <NumberInput inputMode="numeric" min={1} value={ex.reps} aria-label="חזרות" onChange={(n) => update((d) => { d.days[di].exercises[ei].reps = n; })} />
               <button className="icon-btn" aria-label="הסרה" onClick={() => update((d) => { d.days[di].exercises.splice(ei, 1); })}>✕</button>
             </div>
           ))}

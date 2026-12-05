@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import NumberInput from '../components/NumberInput';
 import { tr, tx } from '../lib/i18n';
 import { useTable } from '../lib/useTable';
 import { navigate } from '../lib/router';
@@ -62,8 +63,8 @@ export default function ProgramEditor({ id }: { id: string }) {
           {day.exercises.map((ex, ei) => (
             <div key={ei} className="prog-grid">
               <span><ExerciseInfo name={ex.name} /></span>
-              <input type="number" min="1" value={ex.sets} onChange={(e) => update((d) => { d.days[di].exercises[ei].sets = Number(e.target.value); })} />
-              <input type="number" min="1" value={ex.reps} onChange={(e) => update((d) => { d.days[di].exercises[ei].reps = Number(e.target.value); })} />
+              <NumberInput inputMode="numeric" min={1} value={ex.sets} aria-label={tr('סטים', 'Sets')} onChange={(n) => update((d) => { d.days[di].exercises[ei].sets = n; })} />
+              <NumberInput inputMode="numeric" min={1} value={ex.reps} aria-label={tr('חזרות', 'Reps')} onChange={(n) => update((d) => { d.days[di].exercises[ei].reps = n; })} />
               <button className="icon-btn" aria-label={tr('הסרה', 'Remove')} onClick={() => update((d) => { d.days[di].exercises.splice(ei, 1); })}>✕</button>
             </div>
           ))}
