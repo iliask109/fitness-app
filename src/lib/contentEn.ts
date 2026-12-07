@@ -66,6 +66,16 @@ export const CONTENT_EN: Record<string, string> = {
   'גלגל בטן': 'Ab wheel rollout',
   'מטפסי הרים': 'Mountain climbers',
   'בורפיז': 'Burpees',
+  'חתירת T-bar': 'T-bar row',
+  'חתירת T-bar במכונה': 'Chest-supported T-bar row',
+  'חתירה במכונה': 'Machine row',
+  'חתירה גבוהה במכונה': 'Machine high row',
+  'פולי עליון אחיזה צרה': 'Close-grip lat pulldown',
+  'פולאובר בכבל': 'Straight-arm cable pulldown',
+  'פשיטת גב במתקן': 'Back extension',
+  'שראגס במוט': 'Barbell shrugs',
+  'שראגס במשקולות': 'Dumbbell shrugs',
+  'כפיפת מרפקים בפולי תחתון': 'Low-pulley cable curl',
 
   // ---------- Built-in programs ----------
   'מתחילים: כל הגוף': 'Beginners: full body',

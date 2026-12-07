@@ -237,6 +237,105 @@ export const EXERCISE_GUIDE_EN: Record<string, ExerciseGuide> = {
     avoid: ['Lifting too high and forcing your lower back into an arch.'],
   },
 
+  'חתירת T-bar': {
+    muscles: 'Middle back, lats, rear shoulders, biceps',
+    steps: [
+      'Stand over the bar, one foot on each side, knees slightly bent.',
+      'Hinge forward at the hips with a straight back and grip the handle with both hands.',
+      'Pull the weight towards your belly while squeezing your shoulder blades together.',
+      'Lower slowly until your arms are straight, without rounding your back.',
+    ],
+    tips: ['A narrow (V) handle = more middle back, a wide handle = more upper back.', 'Smaller plates allow a longer range of motion.'],
+    avoid: ['Rounding your lower back.', 'Standing up and pulling with your whole body.'],
+  },
+  'חתירת T-bar במכונה': {
+    muscles: 'Middle back, lats, rear shoulders',
+    steps: [
+      'Adjust the machine so your chest rests on the pad and your arms reach the handles straight.',
+      'Grip the handles with your chest against the pad.',
+      'Pull the handles towards you, elbows back and shoulder blades together.',
+      'Lower slowly until your arms are straight.',
+    ],
+    tips: ['The chest support takes load off the lower back, so this is a good choice if your lower back is sensitive.'],
+    avoid: ['Lifting your chest off the pad to pull.', 'Throwing the weight up with momentum.'],
+  },
+  'חתירה במכונה': {
+    muscles: 'Middle back, lats, biceps',
+    steps: [
+      'Set the seat so the handles are at lower-chest height, and sit with your chest against the pad.',
+      'Grip the handles with straight arms.',
+      'Pull the handles back, elbows close to your body and shoulder blades together.',
+      'Return slowly until your arms are straight and you feel a stretch in your back.',
+    ],
+    tips: ['On many machines each arm works on its own: you can train one arm at a time.', 'Hold for a second at the back.'],
+    avoid: ['Leaning back and pulling with your body.', 'Shrugging your shoulders up to your ears.'],
+  },
+  'חתירה גבוהה במכונה': {
+    muscles: 'Lats, upper back, rear shoulders',
+    steps: [
+      'Sit in the machine and secure your thighs under the pads.',
+      'Grip the handles above your head and slightly in front.',
+      'Pull the handles down and back towards your lower chest, elbows back.',
+      'Return slowly up until your arms are straight.',
+    ],
+    tips: ['A mix of a pulldown and a row, it works the width of your back well.'],
+    avoid: ['Leaning far back.', 'Pulling with your hands only instead of your elbows.'],
+  },
+  'פולי עליון אחיזה צרה': {
+    muscles: 'Lats, lower-middle back, biceps',
+    steps: [
+      'Attach a V-handle, sit down and secure your thighs under the pads.',
+      'Grip the handle with palms facing each other and arms straight.',
+      'Pull the handle to your upper chest, leaning back slightly and driving your elbows down to your sides.',
+      'Return slowly up until your arms are straight.',
+    ],
+    tips: ['A close grip allows a long range of motion and a relatively heavy weight.'],
+    avoid: ['Swinging back and pulling with your whole body.', 'Stopping halfway and not straightening your arms at the top.'],
+  },
+  'פולאובר בכבל': {
+    muscles: 'Lats, long head of the triceps, abs',
+    steps: [
+      'Stand facing a high pulley and grip the bar at shoulder width.',
+      'Step back a little, lean slightly forward, arms almost straight.',
+      'Pull the bar down in an arc to your thighs without bending your elbows.',
+      'Return slowly up until you feel a stretch in your back.',
+    ],
+    tips: ['A good exercise for learning to "feel" your lats, before pull-ups or pulldowns.'],
+    avoid: ['Bending your elbows and turning it into a triceps pushdown.', 'Arching your lower back.'],
+  },
+  'פשיטת גב במתקן': {
+    muscles: 'Lower back, glutes, hamstrings',
+    steps: [
+      'Set the pad just below your hip bones, with your heels locked under the rollers.',
+      'Cross your arms over your chest, body in a straight line.',
+      'Lower slowly forward by bending at the hips, back straight.',
+      'Come back up until your body is in a straight line, no further.',
+    ],
+    tips: ['Too easy? Hold a weight plate against your chest.'],
+    avoid: ['Going past a straight line and arching your back.', 'Moving fast with momentum.'],
+  },
+  'שראגס במוט': {
+    muscles: 'Traps (upper back and neck)',
+    steps: [
+      'Stand tall with the bar in front of your thighs, grip at shoulder width, arms straight.',
+      'Lift your shoulders straight up towards your ears.',
+      'Hold for a second at the top.',
+      'Lower slowly.',
+    ],
+    tips: ['It is a short movement: only the shoulders move, the arms stay straight.', 'Lifting straps help when the weight is heavy.'],
+    avoid: ['Rolling your shoulders in circles.', 'Bending your elbows and pulling with your arms.'],
+  },
+  'שראגס במשקולות': {
+    muscles: 'Traps (upper back and neck)',
+    steps: [
+      'Stand tall with a dumbbell in each hand by your sides, palms facing each other.',
+      'Lift your shoulders straight up towards your ears.',
+      'Hold for a second at the top.',
+      'Lower slowly into a stretch.',
+    ],
+    tips: ['Dumbbells at your sides allow a more natural movement than a barbell.'],
+    avoid: ['Rolling your shoulders.', 'Pushing your head forward.'],
+  },
   // ---------- Legs ----------
   'סקוואט': {
     muscles: 'Quads, glutes, hamstrings, abs',
@@ -559,6 +658,17 @@ export const EXERCISE_GUIDE_EN: Record<string, ExerciseGuide> = {
     avoid: ['Moving your body away from the bench.', 'Going too deep.'],
   },
 
+  'כפיפת מרפקים בפולי תחתון': {
+    muscles: 'Biceps',
+    steps: [
+      'Attach a short bar to the low pulley and stand facing the machine.',
+      'Grip the bar at shoulder width, palms up, elbows close to your body.',
+      'Bend your elbows and lift the bar towards your shoulders.',
+      'Lower slowly until your arms are straight.',
+    ],
+    tips: ['The cable keeps tension through the whole movement, even at the bottom, unlike dumbbells.', 'You can also use a rope for hammer curls.'],
+    avoid: ['Moving your elbows forward.', 'Swinging with your back.'],
+  },
   // ---------- Core ----------
   'פלאנק': {
     muscles: 'Abs, lower back, shoulders',
@@ -708,4 +818,14 @@ export const EXERCISE_EQUIPMENT_EN: Record<string, string> = {
   'גלגל בטן': 'Ab wheel and a mat',
   'מטפסי הרים': 'No equipment',
   'בורפיז': 'No equipment',
+  'חתירת T-bar': 'T-bar (or a barbell in a corner) with a V-handle, and plates',
+  'חתירת T-bar במכונה': 'Chest-supported T-bar machine',
+  'חתירה במכונה': 'Seated row machine with chest support',
+  'חתירה גבוהה במכונה': 'High row machine',
+  'פולי עליון אחיזה צרה': 'Lat pulldown machine with a V-handle',
+  'פולאובר בכבל': 'Cable machine (high pulley) with a straight bar or rope',
+  'פשיטת גב במתקן': 'Back extension (hyperextension) bench',
+  'שראגס במוט': 'Barbell and plates',
+  'שראגס במשקולות': 'Dumbbells',
+  'כפיפת מרפקים בפולי תחתון': 'Cable machine (low pulley) with a short bar',
 };

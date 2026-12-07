@@ -59,6 +59,16 @@ const IMAGE_IDS: Record<string, string> = {
   'הרמות ברכיים בתלייה': 'Knee_Hip_Raise_On_Parallel_Bars',
   'גלגל בטן': 'Ab_Roller',
   'מטפסי הרים': 'Mountain_Climbers',
+  'חתירת T-bar': 'T-Bar_Row_with_Handle',
+  'חתירת T-bar במכונה': 'Lying_T-Bar_Row',
+  'חתירה במכונה': 'Leverage_Iso_Row',
+  'חתירה גבוהה במכונה': 'Leverage_High_Row',
+  'פולי עליון אחיזה צרה': 'V-Bar_Pulldown',
+  'פולאובר בכבל': 'Straight-Arm_Pulldown',
+  'פשיטת גב במתקן': 'Hyperextensions_Back_Extensions',
+  'שראגס במוט': 'Barbell_Shrug',
+  'שראגס במשקולות': 'Dumbbell_Shrug',
+  'כפיפת מרפקים בפולי תחתון': 'Standing_Biceps_Cable_Curl',
 };
 
 /** Two pictures of the movement, or null when there is none. */
