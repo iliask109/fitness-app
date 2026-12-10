@@ -2,7 +2,8 @@ import type { Workout } from './types';
 
 /**
  * An unfinished new workout, kept on this device so it survives leaving the page, closing the app
- * or the phone turning off. It can be resumed for an hour after the last change.
+ * or the phone turning off. It can be resumed for an hour after the last change; after that it is
+ * saved to the history automatically (see takeExpiredDraft), so a workout without "Finish" is not lost.
  */
 export interface WorkoutDraft {
   workout: Workout;
@@ -20,12 +21,32 @@ export function loadDraft(userId: string, now = Date.now()): WorkoutDraft | null
     const raw = localStorage.getItem(key(userId));
     if (!raw) return null;
     const d = JSON.parse(raw) as WorkoutDraft;
-    if (now - d.updatedAt > DRAFT_TTL_MS) { localStorage.removeItem(key(userId)); return null; }
+    // Past the hour it is no longer offered for resuming; it waits to be saved by takeExpiredDraft.
+    return now - d.updatedAt > DRAFT_TTL_MS ? null : d;
+  } catch {
+    return null;
+  }
+}
+
+/** A draft left for more than an hour, removed from the device so it can be saved as a finished workout. */
+export function takeExpiredDraft(userId: string, now = Date.now()): WorkoutDraft | null {
+  try {
+    const raw = localStorage.getItem(key(userId));
+    if (!raw) return null;
+    const d = JSON.parse(raw) as WorkoutDraft;
+    if (now - d.updatedAt <= DRAFT_TTL_MS) return null;
+    localStorage.removeItem(key(userId));
     return d;
   } catch {
     return null;
   }
 }
+
+/** The workout to save from an abandoned draft: its duration runs from the start to the last change. */
+export const workoutFromDraft = (d: WorkoutDraft): Workout => ({
+  ...d.workout,
+  duration_min: Math.max(1, Math.round((d.updatedAt - d.startedAt) / 60000)),
+});
 
 export function saveDraft(userId: string, draft: WorkoutDraft) {
   try { localStorage.setItem(key(userId), JSON.stringify(draft)); } catch { /* storage full or blocked */ }

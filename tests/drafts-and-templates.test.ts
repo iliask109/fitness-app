@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { clearDraft, DRAFT_TTL_MS, draftProgress, hasProgress, loadDraft, saveDraft } from '../src/lib/workoutDraft';
+import { clearDraft, DRAFT_TTL_MS, draftProgress, hasProgress, loadDraft, saveDraft, takeExpiredDraft, workoutFromDraft } from '../src/lib/workoutDraft';
 import { PROGRAM_TEMPLATES } from '../src/lib/templates';
 import { ALL_EXERCISES } from '../src/lib/exercises';
 import { EXERCISE_ALTERNATIVE, EXERCISE_EQUIPMENT, EXERCISE_GUIDE } from '../src/lib/exerciseGuide';
@@ -22,11 +22,21 @@ const workout = (doneSets: number): Workout => ({
 
 describe('unfinished workout drafts', () => {
   beforeEach(() => mem.clear());
-  it('are kept for an hour after the last change, then dropped', () => {
+  it('are offered for resuming for an hour after the last change', () => {
     saveDraft('u', { workout: workout(1), startedAt: 0, updatedAt: 1000 });
     expect(loadDraft('u', 1000 + DRAFT_TTL_MS - 1)?.workout.name).toBe('תחתון');
     expect(loadDraft('u', 1000 + DRAFT_TTL_MS + 1)).toBeNull();
-    expect(loadDraft('u', 1000)).toBeNull(); // expired drafts are removed
+    expect(loadDraft('u', 1000)?.workout.name).toBe('תחתון'); // an expired draft stays until it is saved
+  });
+  it('after the hour are handed over once, to be saved as a finished workout', () => {
+    const start = Date.parse('2026-12-09T18:00:00Z');
+    saveDraft('u', { workout: workout(2), startedAt: start, updatedAt: start + 52 * 60000 });
+    expect(takeExpiredDraft('u', start + 60 * 60000)).toBeNull(); // still within the hour
+    const d = takeExpiredDraft('u', start + 3 * 60 * 60000)!;
+    expect(d.workout.date).toBe('2026-11-23');
+    expect(workoutFromDraft(d)).toMatchObject({ id: 'w', name: 'תחתון', duration_min: 52 });
+    expect(takeExpiredDraft('u', start + 3 * 60 * 60000)).toBeNull(); // taken only once
+    expect(loadDraft('u', start)).toBeNull();
   });
   it('belong to one user and can be cleared', () => {
     saveDraft('u', { workout: workout(1), startedAt: 0, updatedAt: Date.now() });

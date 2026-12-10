@@ -14,6 +14,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTable } from './lib/useTable';
 import { dueNutritionUpdate } from './lib/nutrition';
 import { buildPlan, MealPlanRow, resizePlan } from './lib/mealPlan';
+import { saveDraft, takeExpiredDraft, workoutFromDraft } from './lib/workoutDraft';
+import type { Workout } from './lib/types';
 import { listAllMessages, MESSAGES_CHANGED, unread, useThread } from './lib/messages';
 import type { BaseRow, BodyWeight } from './lib/types';
 import { syncDeviceSubscription } from './lib/push';
@@ -185,6 +187,21 @@ function UserShell() {
     if (patch) me.save(patch).catch(() => { nutritionChecked.current = false; });
   }, [me, weights.loading, weights.rows]);
 
+  // A workout left without "Finish" is saved to the history an hour after its last change:
+  // when the app opens, every few minutes while it is open, and when it comes back to the screen.
+  const workoutsTable = useTable<Workout>('workouts');
+  useEffect(() => {
+    if (!user || !me.profile.onboarded_at) return;
+    const saveAbandoned = () => {
+      const d = takeExpiredDraft(user.id);
+      if (d) workoutsTable.save(workoutFromDraft(d)).catch(() => saveDraft(user.id, d)); // keep it if saving failed
+    };
+    saveAbandoned();
+    const t = setInterval(saveAbandoned, 5 * 60 * 1000);
+    const onShow = () => { if (document.visibilityState === 'visible') saveAbandoned(); };
+    document.addEventListener('visibilitychange', onShow);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', onShow); };
+  }, [user, me.profile.onboarded_at]); // eslint-disable-line react-hooks/exhaustive-deps
   // New replies from the admin show as a badge on the settings button.
   const thread = useThread(me.profile.onboarded_at ? user?.id : undefined, 60000);
   const unreadFromAdmin = unread(thread.messages, 'admin');
